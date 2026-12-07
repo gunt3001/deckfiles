@@ -3,7 +3,8 @@
 set -euo pipefail
 
 # ── Config ────────────────────────────────────────────────────────────────────
-SOURCE_DIR="/home/deck/.config/mpv"
+SOURCE_DIR="/home/deck/.config/mpv"          # managed by chezmoi
+FONTS_DIR="/home/deck/Desktop/deckfiles/config/mpv/fonts"  # fonts live in this repo
 TARGET_DIR="$HOME/.var/app/io.mpv.Mpv/config/mpv"
 
 SYMLINKS=(
@@ -42,6 +43,7 @@ info "Creating symlinks from $SOURCE_DIR → $TARGET_DIR"
 
 for item in "${SYMLINKS[@]}"; do
     src="$SOURCE_DIR/$item"
+    [[ "$item" == "fonts" ]] && src="$FONTS_DIR"
     dst="$TARGET_DIR/$item"
 
     # Source must exist
